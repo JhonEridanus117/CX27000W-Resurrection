@@ -319,27 +319,77 @@ La CX27000W se reiniciará y debería iniciar desde el pendrive USB.
 ¡Ahora sí! Ya podés comenzar con la instalación de Windows.
 
 ---
----
 
-## Adaptación del procedimiento a otros dispositivos ARM64
+## 7. Adaptación del procedimiento a otros dispositivos ARM64
 
-Aunque esta guía fue desarrollada y probada específicamente para la CX27000W (Qualcomm Snapdragon 7c Gen 1 / SC7180), el procedimiento de instalación y preparación de imágenes puede reutilizarse en otras notebooks ARM64 que presenten problemas similares por falta de controladores en las imágenes ISO de Windows disponibles.
+Aunque esta guía fue desarrollada y probada específicamente para la CX27000W (Qualcomm Snapdragon 7c Gen 1 / SC7180), el método de preparación e inyección de controladores puede adaptarse a otras notebooks ARM64 que presenten problemas similares durante la instalación de Windows.
 
-Para adaptar este procedimiento a otro dispositivo:
+Para hacerlo, es necesario conseguir los controladores compatibles con el hardware del nuevo dispositivo y mantener la misma separación utilizada en esta guía.
+
+### 7.1. Identificar y conseguir los controladores
 
 1. **Identificar el procesador (SoC):** determinar el modelo exacto de plataforma ARM utilizada por la notebook.
 
-2. **Obtener los controladores de referencia (`driversb`):** para plataformas Qualcomm compatibles, consultar el repositorio [WOA-Project / Qualcomm Reference Drivers](https://github.com/WOA-Project/Qualcomm-Reference-Drivers) y localizar el paquete correspondiente al SoC del dispositivo. Estos controladores se utilizan para preparar el entorno de instalación mediante su inyección en `boot.wim`.
+2. **Obtener los controladores de referencia (`driversb`):** para plataformas Qualcomm compatibles, consultar el repositorio [WOA-Project / Qualcomm Reference Drivers](https://github.com/WOA-Project/Qualcomm-Reference-Drivers) y localizar los controladores correspondientes al SoC del dispositivo. Estos se utilizarán para preparar el entorno de instalación mediante su inyección en `boot.wim`.
 
-3. **Obtener los controladores oficiales del fabricante (`driversw`):** contactar al fabricante de la notebook y solicitar el paquete completo de controladores para Windows ARM64 correspondiente al modelo exacto. Estos controladores se utilizan para preparar la imagen de Windows mediante su inyección en `install.wim` y para instalar los controladores en un sistema Windows ya instalado.
+3. **Obtener los controladores oficiales del fabricante (`driversw`):** contactar al fabricante de la notebook y solicitar el paquete de controladores para Windows ARM64 correspondiente al modelo exacto. Estos se utilizarán para preparar la imagen de Windows mediante su inyección en `install.wim` y para instalar los controladores en un sistema Windows ya instalado.
 
-4. **Adaptar los paquetes:** reemplazar el contenido de las carpetas `driversb` y `driversw` por los paquetes correspondientes al nuevo dispositivo, respetando la separación y el procedimiento de inyección explicado en esta guía.
+**Importante:** el repositorio de WOA-Project contiene controladores de plataformas Qualcomm seleccionadas. No todos los procesadores ARM están contemplados y la compatibilidad debe verificarse para cada dispositivo. En plataformas que no sean Qualcomm será necesario encontrar una fuente alternativa de controladores de referencia compatibles.
 
-**Importante:** los controladores incluidos en este repositorio son específicos de la CX27000W. Para otros dispositivos deben conseguirse y verificarse los paquetes correspondientes. El repositorio de WOA-Project contiene controladores de plataformas Qualcomm seleccionadas, por lo que no garantiza disponibilidad para todos los procesadores ARM.
+### 7.2. Preparar y extraer los controladores
+
+Los paquetes obtenidos para otros dispositivos pueden distribuirse en distintos formatos. Antes de utilizarlos, es necesario extraerlos para que los archivos de controlador queden disponibles para DISM.
+
+- **`driversb` (WOA-Project):** los paquetes Qualcomm Reference Drivers se distribuyen en formato `.cab`. Es necesario extraer su contenido.
+- **`driversw` (fabricante):** los controladores oficiales pueden venir en formato `.cab`, `.zip` o directamente como carpetas descomprimidas. En los dos primeros casos, será necesario extraerlos.
+
+#### Extracción automática de archivos CAB
+
+Para extraer automáticamente los archivos CAB de una carpeta y sus subcarpetas, se puede utilizar PowerShell.
+
+Abrí PowerShell dentro de la carpeta donde descargaste los paquetes y ejecutá:
+
+```powershell
+$dest = "C:\Drivers_Extraidos"
+New-Item -ItemType Directory -Force $dest | Out-Null
+
+$i = 0
+Get-ChildItem -Path . -Filter *.cab -File -Recurse | ForEach-Object {
+    $i++
+    $out = Join-Path $dest ("{0:D3}_{1}" -f $i, $_.BaseName)
+    New-Item -ItemType Directory -Force $out | Out-Null
+    expand.exe -F:* $_.FullName $out
+}
+```
+
+El comando busca todos los archivos `.cab`, incluso dentro de subcarpetas, y crea una carpeta independiente para cada paquete extraído dentro de `C:\Drivers_Extraidos`.
+
+Los archivos `.zip` pueden extraerse utilizando el explorador de Windows o una herramienta compatible. Si el fabricante ya proporciona los controladores descomprimidos, no es necesario realizar ninguna extracción adicional.
+
+### 7.3. Organizar los controladores
+
+Una vez extraídos los paquetes, copiar los archivos y carpetas correspondientes a las ubicaciones de trabajo:
+
+- **`driversb`:** controladores de referencia destinados a `boot.wim`.
+- **`driversw`:** controladores oficiales del fabricante destinados a `install.wim` y al sistema Windows ya instalado.
+
+Mantener esta separación es fundamental. Los dos paquetes cumplen funciones diferentes y no deben intercambiarse.
+
+### 7.4. Aplicar el procedimiento de instalación
+
+Una vez preparados los controladores, se puede reutilizar el procedimiento de esta guía:
+
+- Sección 3: modificar `boot.wim` utilizando `driversb`.
+- Sección 4: modificar `install.wim` utilizando `driversw`.
+- Sección 5: actualizar los archivos del pendrive.
+
+**Nota:** los controladores incluidos en este repositorio para la CX27000W ya se encuentran descomprimidos y organizados. Los procedimientos de extracción y adaptación anteriores son una referencia para quienes quieran aplicar este método a otros dispositivos.
 
 El objetivo es que esta guía pueda servir como punto de partida para otros técnicos y usuarios que necesiten preparar una instalación de Windows ARM64 en dispositivos cuyos controladores no estén incluidos en las imágenes ISO disponibles.
 
-## 7. Créditos y agradecimientos
+---
+
+## 8. Créditos y agradecimientos
 
 Esta guía es el resultado de numerosas pruebas, errores y experimentación con la CX27000W.
 

@@ -383,7 +383,7 @@ Una vez preparados los controladores, se puede reutilizar el procedimiento de es
 - Sección 4: modificar `install.wim` utilizando `driversw`.
 - Sección 5: actualizar los archivos del pendrive.
 
-**Nota:** los controladores incluidos en este repositorio para la CX27000W ya se encuentran descomprimidos y organizados. Los procedimientos de extracción y adaptación anteriores son una referencia para quienes quieran aplicar este método a otros dispositivos.
+**Nota:** los controladores incluidos en este repositorio para la CX27000W ya se encuentran descomprimidos y organizados. Los procedimientos de extracción y adaptación anteriores son una referencia para quienes quieran aplicar este método a otros dispositivos. Si partimos de un windows funcional, se pueden utilizar herramientas como Double Driver para crear un backup de TODOS los drivers y evitar contactar al fabricante.
 
 El objetivo es que esta guía pueda servir como punto de partida para otros técnicos y usuarios que necesiten preparar una instalación de Windows ARM64 en dispositivos cuyos controladores no estén incluidos en las imágenes ISO disponibles.
 

@@ -319,6 +319,25 @@ La CX27000W se reiniciará y debería iniciar desde el pendrive USB.
 ¡Ahora sí! Ya podés comenzar con la instalación de Windows.
 
 ---
+---
+
+## Adaptación del procedimiento a otros dispositivos ARM64
+
+Aunque esta guía fue desarrollada y probada específicamente para la CX27000W (Qualcomm Snapdragon 7c Gen 1 / SC7180), el procedimiento de instalación y preparación de imágenes puede reutilizarse en otras notebooks ARM64 que presenten problemas similares por falta de controladores en las imágenes ISO de Windows disponibles.
+
+Para adaptar este procedimiento a otro dispositivo:
+
+1. **Identificar el procesador (SoC):** determinar el modelo exacto de plataforma ARM utilizada por la notebook.
+
+2. **Obtener los controladores de referencia (`driversb`):** para plataformas Qualcomm compatibles, consultar el repositorio [WOA-Project / Qualcomm Reference Drivers](https://github.com/WOA-Project/Qualcomm-Reference-Drivers) y localizar el paquete correspondiente al SoC del dispositivo. Estos controladores se utilizan para preparar el entorno de instalación mediante su inyección en `boot.wim`.
+
+3. **Obtener los controladores oficiales del fabricante (`driversw`):** contactar al fabricante de la notebook y solicitar el paquete completo de controladores para Windows ARM64 correspondiente al modelo exacto. Estos controladores se utilizan para preparar la imagen de Windows mediante su inyección en `install.wim` y para instalar los controladores en un sistema Windows ya instalado.
+
+4. **Adaptar los paquetes:** reemplazar el contenido de las carpetas `driversb` y `driversw` por los paquetes correspondientes al nuevo dispositivo, respetando la separación y el procedimiento de inyección explicado en esta guía.
+
+**Importante:** los controladores incluidos en este repositorio son específicos de la CX27000W. Para otros dispositivos deben conseguirse y verificarse los paquetes correspondientes. El repositorio de WOA-Project contiene controladores de plataformas Qualcomm seleccionadas, por lo que no garantiza disponibilidad para todos los procesadores ARM.
+
+El objetivo es que esta guía pueda servir como punto de partida para otros técnicos y usuarios que necesiten preparar una instalación de Windows ARM64 en dispositivos cuyos controladores no estén incluidos en las imágenes ISO disponibles.
 
 ## 7. Créditos y agradecimientos
 

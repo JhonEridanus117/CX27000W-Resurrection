@@ -1,0 +1,82 @@
+;
+; EDPBridge.inf
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%ManufacturerName%
+CatalogFile=EDPBridge.cat
+DriverVer = 07/15/2021,14.20.8.960
+PnpLockDown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+EDPBridge_Device_CoInstaller_CopyFiles = 11
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+EDPBridge.sys  = 1,,
+;
+
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTARM64
+
+[Standard.NTARM64]
+%EDPBridge.DeviceDesc%=EDPBridge_Device, ACPI\EDPBridge ; TODO: edit hw-id
+
+[EDPBridge_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+EDPBridge.sys
+
+
+;-------------- Service installation
+[EDPBridge_Device.NT.Services]
+AddService = EDPBridge,%SPSVCINST_ASSOCSERVICE%, EDPBridge_Service_Inst
+
+; -------------- I2CRead driver install sections
+[EDPBridge_Service_Inst]
+DisplayName    = %EDPBridge.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\EDPBridge.sys
+
+;
+;--- EDPBridge_Device Coinstaller installation ------
+;
+
+[EDPBridge_Device.NT.CoInstallers]
+AddReg=EDPBridge_Device_CoInstaller_AddReg
+CopyFiles=EDPBridge_Device_CoInstaller_CopyFiles
+
+[EDPBridge_Device_CoInstaller_AddReg]
+;
+
+
+[EDPBridge_Device_CoInstaller_CopyFiles]
+;
+
+
+[EDPBridge_Device.NT.Wdf]
+KmdfService =  EDPBridge, EDPBridge_wdfsect
+[EDPBridge_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="JLQ Technology" ;TODO: Replace with your manufacturer name
+ClassName="EDPBridge" ; TODO: edit ClassName
+DiskName = "EDPBridge Installation Disk"
+EDPBridge.DeviceDesc = "EDPBridge Device"
+EDPBridge.SVCDESC = "EDPBridge Service"

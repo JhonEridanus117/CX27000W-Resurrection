@@ -1,0 +1,10 @@
+[2023-08-31 21:48:03.288] Loading QSPRSchedulerWrapper.dll
+[2023-08-31 21:48:03.789] Loading C:\Users\Administrador\Desktop\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\MobilePC_Wifi_BT_MAC.xtt
+[2023-08-31 21:48:05.859] Current Directory: C:\Users\Administrador\Desktop\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac
+[2023-08-31 21:48:05.878] Loading PROXTT.dll
+[2023-08-31 21:48:05.878] Parsing C:\Users\Administrador\Desktop\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\MobilePC_Wifi_BT_MAC.xtt
+[2023-08-31 21:59:13.540] NMTR Version: 1.5.4.2
+[2023-08-31 21:59:13.587] QDART version: 00077.1
+[2023-08-31 21:59:14.328] ================================Test Start================================
+[2023-08-31 21:59:26.941] ================================Test Finished================================
+[2023-08-31 21:59:27.079] Duration time: 13.49s

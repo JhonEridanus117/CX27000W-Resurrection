@@ -1,0 +1,267 @@
+# Así que querés formatear la CX27000W y te estás volviendo loco...
+
+Acompañame a ver esta feliz historia de cómo, haciendo un quilombo bien estructurado, vas a poder formatear esa cagada. xD
+
+Esta guía explica cómo preparar e instalar Windows ARM64 en la **CX27000W**, inyectando los drivers necesarios directamente en las imágenes de instalación de Windows.
+
+## Antes de empezar
+
+Si ya tenés Windows instalado y solamente necesitás los drivers, utilizá los que están en:
+
+C:\Fix\driversw
+
+**NO UTILICES LOS DRIVERS DE C:\Fix\driversb PARA WINDOWS YA INSTALADO.**
+
+---
+
+# 1. PREPARACIÓN
+
+### 0. ¡ATENCIÓN!
+
+La carpeta Fix **DEBE ESTAR UBICADA EN C:\**.
+
+Si no la pusiste ahí, no sigas adelante hasta moverla a esa ubicación.
+
+### 1. Descargar y preparar Windows
+
+Descargá la ISO de Windows ARM64 que quieras instalar y prepará un pendrive utilizando Rufus con la siguiente configuración:
+
+| Configuración | Valor |
+|---|---|
+| Esquema de partición | GPT |
+| Sistema de archivos | NTFS |
+| Arquitectura de Windows | ARM64 |
+
+**¡MUY IMPORTANTE!** El sistema de archivos debe ser NTFS.
+
+Como recomendación personal, para aprovechar al máximo el dispositivo, sugiero utilizar **Tiny11 ARM**.
+
+¿Por qué?
+
+- Windows 10 no cuenta con una versión LTSC para ARM.
+- No existen versiones debloated de Windows ARM equivalentes a proyectos como MiniOS.
+- Tiny11 ARM permite partir de una instalación más liviana.
+
+De todas formas, después de instalar Windows, recomiendo utilizar esta herramienta para eliminar componentes innecesarios y realizar ajustes adicionales:
+
+[Win11Debloat – GitHub](https://github.com/raphire/win11debloat)
+
+### 2. Preparar los archivos de instalación
+
+Una vez preparado el pendrive, dirigite a la carpeta `Sources`.
+
+Cortá los siguientes archivos:
+
+- `boot.wim`
+- `install.wim`
+
+Pegalos dentro de:
+
+C:\Fix\WinPE
+
+**Nota:** ¿No tenés `install.wim`, pero sí `install.esd`? No hay problema. Copiá también ese archivo a `C:\Fix\WinPE`. Más adelante vamos a convertirlo.
+
+### 3. Abrir CMD como administrador
+
+Presioná:
+
+`Windows + R`
+
+Escribí:
+
+`cmd`
+
+Y presioná:
+
+`Ctrl + Shift + Enter`
+
+Esto abrirá una consola CMD con permisos de administrador.
+
+### 4. Preparados para trabajar
+
+A partir de acá vamos a utilizar comandos DISM para modificar las imágenes de Windows e incorporar los drivers necesarios.
+
+Por eso era tan importante que la carpeta `Fix` estuviera ubicada en `C:\`.
+
+---
+
+# 2. MODIFICAR BOOT.WIM
+
+### Créditos
+
+Esta parte de la guía no habría sido posible sin los drivers de referencia proporcionados por:
+
+[WOA Project – Qualcomm Reference Drivers](https://github.com/WOA-Project/Qualcomm-Reference-Drivers)
+
+¡Muchísimas gracias!
+
+Sin estos drivers no habríamos podido iniciar el instalador de Windows. Los drivers proporcionados por el fabricante provocaban que el instalador crasheara.
+
+### 1. Consultar los índices de boot.wim
+
+Primero necesitamos saber cuántos índices contiene la imagen.
+
+Ejecutá:
+
+```cmd
+dism /Get-WimInfo /WimFile:C:\Fix\WinPE\boot.wim
+```
+
+### 2. Montar boot.wim
+
+Vamos a montar el primer índice de la imagen:
+
+dism /Mount-Wim /WimFile:C:\Fix\WinPE\boot.wim /index:1 /MountDir:C:\Fix\mount
+
+### 3. Inyectar los drivers
+
+Ahora incorporamos los drivers Qualcomm de referencia:
+
+dism /Image:C:\Fix\mount /Add-Driver /Driver:C:\Fix\driversb /Recurse
+
+### 4. Desmontar y guardar los cambios
+
+Una vez incorporados los drivers, desmontamos la imagen guardando los cambios:
+
+dism /Unmount-Wim /MountDir:C:\Fix\mount /Commit
+
+### 5. Repetir el procedimiento para todos los índices
+
+**¡ATENCIÓN!** Si `boot.wim` contiene más de un índice, es necesario repetir el procedimiento para TODOS ellos.
+
+Por ejemplo, si tiene dos índices:
+
+- Primer índice: `/index:1`
+- Segundo índice: `/index:2`
+
+Para cada índice hay que realizar la secuencia completa:
+
+1. Montar la imagen.
+2. Inyectar los drivers.
+3. Desmontar y guardar los cambios.
+
+**IMPORTANTE:** Hay que trabajar con los índices de manera secuencial. No montes otro índice hasta haber terminado de procesar el anterior.
+
+---
+
+# 3. MODIFICAR INSTALL.WIM
+
+Ahora vamos a trabajar con la imagen que contiene el propio sistema operativo.
+
+A diferencia de `boot.wim`, acá utilizaremos los drivers proporcionados por el fabricante.
+
+### 1. Consultar los índices de install.wim
+
+Ejecutá:
+
+dism /Get-WimInfo /WimFile:C:\Fix\WinPE\install.wim
+
+Si tu archivo todavía tiene extensión `.esd`, reemplazá `install.wim` por `install.esd` en el comando.
+
+**Nota sobre los índices:**
+
+Normalmente `install.wim` contiene un único índice.
+
+Sin embargo, si descargaste una ISO multipack (que incluye distintas ediciones de Windows), puede contener varios.
+
+En ese caso, no hace falta trabajar con todos los índices como hicimos con `boot.wim`. Solamente necesitamos modificar el índice correspondiente a la edición de Windows que queremos instalar.
+
+En los siguientes comandos aparece `/index:1`.
+
+**Reemplazá ese número por el índice correspondiente a tu versión de Windows.**
+
+### 2. ¿Tenés install.esd? Vamos a convertirlo.
+
+Si tu ISO contiene `install.esd` en lugar de `install.wim`, primero tenemos que convertirlo.
+
+Ejecutá:
+
+dism /Export-Image /SourceImageFile:C:\Fix\WinPE\install.esd /SourceIndex:1 /DestinationImageFile:C:\Fix\WinPE\install.wim /Compress:max /CheckIntegrity
+
+**IMPORTANTE:** Si `install.esd` contiene varios índices, reemplazá `/SourceIndex:1` por el índice correspondiente a la versión de Windows que vas a instalar.
+
+Una vez finalizada la conversión, ya podemos continuar con el procedimiento habitual.
+
+### 3. Montar install.wim
+
+Montamos la imagen correspondiente a nuestra versión de Windows:
+
+dism /Mount-Wim /WimFile:C:\Fix\WinPE\install.wim /index:1 /MountDir:C:\Fix\mount
+
+Recordá reemplazar el número del índice si corresponde.
+
+### 4. Inyectar los drivers
+
+Ahora incorporamos los drivers del fabricante:
+
+dism /Image:C:\Fix\mount /Add-Driver /Driver:C:\Fix\driversw /Recurse
+
+**¡ATENCIÓN!** En esta etapa utilizamos `driversw`, NO `driversb`.
+
+### 5. Desmontar y guardar los cambios
+
+Ejecutá:
+
+dism /Unmount-Wim /MountDir:C:\Fix\mount /Commit
+
+¡Listo! Ya tenemos los drivers del fabricante incorporados a la imagen de Windows.
+
+---
+
+# 4. ACTUALIZAR LOS ARCHIVOS DEL PENDRIVE
+
+Después de completar todos los pasos anteriores, dentro de:
+
+`C:\Fix\WinPE`
+
+Deberíamos tener los siguientes archivos:
+
+- `boot.wim`
+- `install.wim`
+
+Ambos contienen ahora los drivers necesarios para realizar la instalación.
+
+Solamente queda actualizar el pendrive.
+
+**IMPORTANTE: ESTA VEZ TENÉS QUE COPIAR LOS ARCHIVOS, NO CORTARLOS.**
+
+Copiá ambos archivos y pegálos dentro de la carpeta `Sources` del pendrive, reemplazando los originales.
+
+Una vez finalizado el proceso, ya tenemos nuestro instalador de Windows preparado para la CX27000W.
+
+---
+
+# 5. INICIAR EL PENDRIVE (BOOT USB)
+
+Llegó el momento de la verdad.
+
+Conectá el pendrive a la CX27000W.
+
+### Procedimiento
+
+1. Encendé la notebook.
+2. Mantené presionada la tecla `FN`.
+3. Mientras mantenés `FN`, presioná repetidamente `F2`.
+4. Esto abrirá el menú `BDS Menu`.
+
+Una vez dentro del menú:
+
+1. Utilizá las flechas del teclado para seleccionar `Disable Secure Boot`.
+2. Presioná `Enter`.
+3. Presioná la flecha hacia arriba para activar la opción y confirmá con `Enter`.
+4. Bajá hasta `Boot USB First`.
+5. Presioná `Enter`.
+6. Presioná la flecha hacia arriba para activar la opción y confirmá con `Enter`.
+7. Finalmente, seleccioná `Reboot` y presioná `Enter`.
+
+La CX27000W se reiniciará y debería iniciar desde el pendrive USB.
+
+¡Ahora sí! Ya podés comenzar con la instalación de Windows.
+
+---
+
+**¡FELICIDADES, COMMANDER!**
+
+Sobreviviste al procedimiento. Ahora solamente queda instalar Windows y disfrutar de tu CX27000W sin tener que volver a pelearte con ella durante tres semanas. Este es mi regalo para vos, que me pelee durante 3 semanas con ella xD.
+
+*Si llegaste hasta acá, ya sos oficialmente parte de la tripulación.*

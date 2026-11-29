@@ -1,0 +1,35 @@
+[2023-09-02 00:11:08.290] Loading QSPRSchedulerWrapper.dll
+[2023-09-02 00:11:08.783] Loading D:\27000\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\MobilePC_Wifi_BT_MAC.xtt
+[2023-09-02 00:11:11.875] Current Directory: D:\27000\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac
+[2023-09-02 00:11:11.891] Loading PROXTT.dll
+[2023-09-02 00:11:11.891] Parsing D:\27000\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\LinkTool_NMTR_1.5.4.2_wifi_bt_mac\MobilePC_Wifi_BT_MAC.xtt
+[2023-09-02 00:11:27.137] NMTR Version: 1.5.4.2
+[2023-09-02 00:11:27.185] QDART version: 00077.1
+[2023-09-02 00:11:27.326] ================================Test Start================================
+[2023-09-02 00:11:30.872] Loading Assembly: ./NMAK.dll
+[2023-09-02 00:11:31.223] Waiting for user input
+[2023-09-02 00:12:10.693] DUT1_WLAN_Address input: 02037F0A7D8A
+[2023-09-02 00:12:10.917] [CASEPASS]: Input WLAN address
+[2023-09-02 00:12:10.980] >> QCFactoryTool.exe /Provision Provision /Type QCOM
+[2023-09-02 00:12:11.261] << QCFactoryTool
+[2023-09-02 00:12:11.261] << Copyright (c) 2018 QUALCOMM Incorporated. All Rights Reserved.
+[2023-09-02 00:12:11.261] << Version: 1.0
+[2023-09-02 00:12:11.261] << Provisioning files...
+[2023-09-02 00:12:11.261] << 	 Provisioning File :: WLAN.PROVISION
+[2023-09-02 00:12:11.261] << Provisioning completed successfully.
+[2023-09-02 00:12:11.261] << 	Factory Tool execution completed with **SUCCESS** result
+[2023-09-02 00:12:11.277] [CASEPASS]: WriteWLANMac
+[2023-09-02 00:12:11.324] Waiting for user input
+[2023-09-02 00:12:32.994] DUT1_BT_Address input: 02037F0A7D8A
+[2023-09-02 00:12:33.010] [CASEPASS]: Input BT address
+[2023-09-02 00:12:33.089] >> QCFactoryTool.exe /Provision Provision /Type QCOM
+[2023-09-02 00:12:33.293] << QCFactoryTool
+[2023-09-02 00:12:33.293] << Copyright (c) 2018 QUALCOMM Incorporated. All Rights Reserved.
+[2023-09-02 00:12:33.308] << Version: 1.0
+[2023-09-02 00:12:33.308] << Provisioning files...
+[2023-09-02 00:12:33.308] << 	 Provisioning File :: BT.PROVISION
+[2023-09-02 00:12:33.308] << Provisioning completed successfully.
+[2023-09-02 00:12:33.308] << 	Factory Tool execution completed with **SUCCESS** result
+[2023-09-02 00:12:33.308] [CASEPASS]: WriteBTMac
+[2023-09-02 00:12:33.340] ================================Test Finished================================
+[2023-09-02 00:12:33.371] Duration time: 66.21s

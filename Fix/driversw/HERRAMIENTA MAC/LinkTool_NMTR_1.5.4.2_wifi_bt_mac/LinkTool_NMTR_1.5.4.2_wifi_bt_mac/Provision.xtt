@@ -1,0 +1,1004 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type='text/xsl' href='C:\Program Files (x86)\Qualcomm\QDART\QSPRStyleSheets\QTMTestTree ver4.xsl'?>
+<?xml-stylesheet type='text/xsl' href='C:\Program Files (x86)\Qualcomm\QDART\QSPRStyleSheets\qtmtesterrorcode.xsl'?>
+<SerializeComponents xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <theTestTreeInfo>
+    <TestTreeVersion>13</TestTreeVersion>
+    <SourceApplication>QSPR</SourceApplication>
+    <QGlobalVariables>
+      <QGlobalVariable>
+        <Name>BT_Address</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>CURRENT_DYNAMIC_RETRY_COUNT</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>LOGGING_ENABLED</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>QSPR_ABORT</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>QSPR_SEARCH</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>QSPR_STOP</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>QTM_ABORT</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>QTM_STOP</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>RootName</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>SetupTest Message</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>TesterConfigFile</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>TreeFileName</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>TreeStringID</Name>
+      </QGlobalVariable>
+      <QGlobalVariable>
+        <Name>WLAN_Address</Name>
+      </QGlobalVariable>
+    </QGlobalVariables>
+  </theTestTreeInfo>
+  <theRootTest NodeType="Root">
+    <Index>db9a565c-8be3-42ab-9fc2-b1c1814857f2</Index>
+    <OriginalIndex>db9a565c-8be3-42ab-9fc2-b1c1814857f2</OriginalIndex>
+    <FolderProperties NodeType="FolderProperty">
+      <TestName>Test Name</TestName>
+      <IsLinkActive xsi:nil="true" />
+      <NodeRID>-1</NodeRID>
+      <NumberOfTests>1</NumberOfTests>
+      <Parameters />
+      <LinkChecksum />
+      <ConfigChecksum />
+    </FolderProperties>
+    <FolderTest NodeType="Folder">
+      <Index>9d1c9ae4-e21d-41b8-bd59-1b7a1d9d67fd</Index>
+      <OriginalIndex>9d1c9ae4-e21d-41b8-bd59-1b7a1d9d67fd</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Initialize</TestName>
+        <StopOnError>CompleteStopNoRetry</StopOnError>
+        <CheckStateTest>Indeterminate</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>3</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+      <DotNetTest NodeType="Test">
+        <Index>1bfa012a-a11a-4c76-9a51-fdc5f2fdc972</Index>
+        <OriginalIndex>1bfa012a-a11a-4c76-9a51-fdc5f2fdc972</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>FuseCheck</TestName>
+          <RealName>NMAK.MobilePC.FuseCheck</RealName>
+          <CheckStateTest>Unchecked</CheckStateTest>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters />
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+      <DotNetTest NodeType="Test">
+        <Index>864384cc-f205-4262-9de0-c91c417e621c</Index>
+        <OriginalIndex>864384cc-f205-4262-9de0-c91c417e621c</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>FormatDPP</TestName>
+          <RealName>NMAK.MobilePC.FormatDPP</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters />
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>a423adb4-3d1e-4ee3-be71-10a1c211c271</Index>
+      <OriginalIndex>a423adb4-3d1e-4ee3-be71-10a1c211c271</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>WLAN</TestName>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>3</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+      <DotNetTest NodeType="Test">
+        <Index>1f9f6a51-852a-4872-ae90-f05c8ca7a105</Index>
+        <OriginalIndex>1f9f6a51-852a-4872-ae90-f05c8ca7a105</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>Input WLAN address</TestName>
+          <RealName>NMAK.UI_Funtions.Input</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters>
+            <ParameterCls>
+              <Name>Name</Name>
+              <RealName>Name</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>WLAN_Address</Value>
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <ArrayParameterRIDsAsString />
+            </ParameterCls>
+            <ParameterCls>
+              <Name>InputString</Name>
+              <RealName>InputString</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>-99999</Value>
+              <DataType>String</DataType>
+              <Type>Output</Type>
+              <EnableDataLoggingAsString>T</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <ArrayParameterRIDsAsString />
+              <GlobalVariableNameOther>WLAN_Address</GlobalVariableNameOther>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>TimeOut</Name>
+              <RealName>TimeOut</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>-1</Value>
+              <Unit>sec</Unit>
+              <DataType>UInt32</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <Description>Timeout in sec</Description>
+              <ArrayParameterRIDsAsString />
+            </ParameterCls>
+          </Parameters>
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+      <DotNetTest NodeType="Test">
+        <Index>799058c9-f3e8-42d7-9cb5-ac6c9c6606fa</Index>
+        <OriginalIndex>799058c9-f3e8-42d7-9cb5-ac6c9c6606fa</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>WriteWLANMac</TestName>
+          <RealName>NMAK.MobilePC.WriteWLANMac</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters>
+            <ParameterCls>
+              <Name>StationAddres</Name>
+              <RealName>StationAddres</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>00A0C6E6C0A4</Value>
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <GlobalVariableName>WLAN_Address</GlobalVariableName>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>SoftAccessPointAddress</Name>
+              <RealName>SoftAccessPointAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>P2PClientAddress</Name>
+              <RealName>P2PClientAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>P2PGoAddress</Name>
+              <RealName>P2PGoAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+          </Parameters>
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>e3294b3f-ea42-49cc-b56f-4f5549c512ce</Index>
+      <OriginalIndex>e3294b3f-ea42-49cc-b56f-4f5549c512ce</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>BT</TestName>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>3</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+      <DotNetTest NodeType="Test">
+        <Index>ffbfb077-234b-4b74-9f75-73aa34f9ce36</Index>
+        <OriginalIndex>ffbfb077-234b-4b74-9f75-73aa34f9ce36</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>Input BT address</TestName>
+          <RealName>NMAK.UI_Funtions.Input</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters>
+            <ParameterCls>
+              <Name>Name</Name>
+              <RealName>Name</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>BT_Address</Value>
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>InputString</Name>
+              <RealName>InputString</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>-99999</Value>
+              <DataType>String</DataType>
+              <Type>Output</Type>
+              <EnableDataLoggingAsString>T</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <GlobalVariableNameOther>BT_Address</GlobalVariableNameOther>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>TimeOut</Name>
+              <RealName>TimeOut</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>-1</Value>
+              <Unit>sec</Unit>
+              <DataType>UInt32</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <Description>Timeout in sec</Description>
+            </ParameterCls>
+          </Parameters>
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+      <DotNetTest NodeType="Test">
+        <Index>49fe9d92-2e10-4f56-a0a6-8c13c8f0d7f5</Index>
+        <OriginalIndex>49fe9d92-2e10-4f56-a0a6-8c13c8f0d7f5</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>WriteBTMac</TestName>
+          <RealName>NMAK.MobilePC.WriteBTMac</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters>
+            <ParameterCls>
+              <Name>MacAddress</Name>
+              <RealName>MacAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <GlobalVariableName>BT_Address</GlobalVariableName>
+            </ParameterCls>
+          </Parameters>
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>b975ffa2-512d-487a-ba34-850e9a5d9358</Index>
+      <OriginalIndex>b975ffa2-512d-487a-ba34-850e9a5d9358</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>SMBIOS</TestName>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>2</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+      <DotNetTest NodeType="Test">
+        <Index>3681b030-fa4f-41b0-a432-ad64ba6842b5</Index>
+        <OriginalIndex>3681b030-fa4f-41b0-a432-ad64ba6842b5</OriginalIndex>
+        <DotNetProperties NodeType="TestProperty">
+          <TestName>SMBIOS</TestName>
+          <RealName>NMAK.MobilePC.SMBIOS</RealName>
+          <IsLinkActive xsi:nil="true" />
+          <NodeRID>-1</NodeRID>
+          <NumberOfTests>1</NumberOfTests>
+          <Parameters />
+          <MinDllVersion>1.1.0.6</MinDllVersion>
+          <DllName>NMAK.dll</DllName>
+        </DotNetProperties>
+      </DotNetTest>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>a67b479d-d237-46ff-8005-b8945a98b179</Index>
+      <OriginalIndex>a67b479d-d237-46ff-8005-b8945a98b179</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>f871b30d-56b1-459e-bd53-598c1dac5af6</Index>
+      <OriginalIndex>f871b30d-56b1-459e-bd53-598c1dac5af6</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>ce8a5000-affc-4175-a5ea-0c2eccb87a4f</Index>
+      <OriginalIndex>ce8a5000-affc-4175-a5ea-0c2eccb87a4f</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>04377ae8-f6a2-402e-83d2-71261e2cbf8c</Index>
+      <OriginalIndex>04377ae8-f6a2-402e-83d2-71261e2cbf8c</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>c5e3589c-527e-46fc-8d48-512c41d0496d</Index>
+      <OriginalIndex>c5e3589c-527e-46fc-8d48-512c41d0496d</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>ce608985-2f1e-40c3-bace-0a7fba218d41</Index>
+      <OriginalIndex>ce608985-2f1e-40c3-bace-0a7fba218d41</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <FolderTest NodeType="Folder">
+      <Index>e41e6f8b-ac5b-402e-b85f-7ac11a69445f</Index>
+      <OriginalIndex>e41e6f8b-ac5b-402e-b85f-7ac11a69445f</OriginalIndex>
+      <FolderProperties NodeType="FolderProperty">
+        <Expanded>true</Expanded>
+        <TestName>Folder</TestName>
+        <CheckStateTest>Unchecked</CheckStateTest>
+        <IsLinkActive xsi:nil="true" />
+        <NodeRID>-1</NodeRID>
+        <NumberOfTests>1</NumberOfTests>
+        <Parameters />
+        <LinkChecksum />
+        <ConfigChecksum />
+      </FolderProperties>
+    </FolderTest>
+    <RootProperties NodeType="RootProperty">
+      <Expanded>true</Expanded>
+      <TestName>SNC</TestName>
+      <RealName>ROOT</RealName>
+      <CheckStateTest>Indeterminate</CheckStateTest>
+      <IsLinkActive xsi:nil="true" />
+      <NodeRID>-1</NodeRID>
+      <NumberOfTests>19</NumberOfTests>
+      <Parameters />
+      <LinkChecksum />
+      <ConfigChecksum />
+      <Server />
+      <Database />
+      <EnableDatabase>false</EnableDatabase>
+      <ForceRegistrationOnLinkedTreeChange>false</ForceRegistrationOnLinkedTreeChange>
+      <RegisteredLinkedTreeOnly>false</RegisteredLinkedTreeOnly>
+      <AutoUpdateLinkedTree>true</AutoUpdateLinkedTree>
+      <EditQGroups />
+      <RegisteredMachine />
+      <SiteKey>JLQ\QTM</SiteKey>
+      <TreeType>DVT</TreeType>
+      <StopOnFirstTestFailure>true</StopOnFirstTestFailure>
+      <TreeStringID>-1</TreeStringID>
+      <EnforceTestDllVersions>false</EnforceTestDllVersions>
+    </RootProperties>
+  </theRootTest>
+  <thePlugInConfig>
+    <NumPlugIn>0</NumPlugIn>
+    <AllConfig>
+      <PlugInName>PluginWrapper</PlugInName>
+    </AllConfig>
+    <AllConfig>
+      <PlugInName>GoNoGoUserControl</PlugInName>
+    </AllConfig>
+    <AllConfig>
+      <PlugInName>QTuner</PlugInName>
+    </AllConfig>
+    <TestResultsConfig>
+      <PlugInName>UltraResults</PlugInName>
+      <string>True</string>
+      <string>True</string>
+      <string>True</string>
+      <string>C:\Qualcomm\QSPR\TestLog\DefaultTestResult.xls</string>
+      <string>C:\Program Files (x86)\Qualcomm\QDART\QSPRXLTemplates\StatsTemplate.xlt</string>
+      <string>C:\Qualcomm\QSPR\TestLog\</string>
+      <string>DefaultGroup</string>
+      <string>C:\Qualcomm\QSPR\TestLog\DefaultXls.xls</string>
+      <string>NoExcelLogging</string>
+      <string>LongFormat</string>
+      <string>NewFile</string>
+      <string>True</string>
+      <string>True</string>
+      <string>10</string>
+      <string>True</string>
+      <string>False</string>
+      <string>False</string>
+      <string>True</string>
+      <string>C:\Qualcomm\QSPR\TestLog\</string>
+      <string>False</string>
+      <string>False</string>
+      <string>ALL</string>
+      <string>False</string>
+      <PlugInConfigNames>EnableGrid</PlugInConfigNames>
+      <PlugInConfigNames>EnableExcelLog</PlugInConfigNames>
+      <PlugInConfigNames>PromptInvalidExcelMap</PlugInConfigNames>
+      <PlugInConfigNames>ExcelFileName</PlugInConfigNames>
+      <PlugInConfigNames>ExcelTemplate</PlugInConfigNames>
+      <PlugInConfigNames>FileLocation</PlugInConfigNames>
+      <PlugInConfigNames>GroupName</PlugInConfigNames>
+      <PlugInConfigNames>OutputFile</PlugInConfigNames>
+      <PlugInConfigNames>ViewType</PlugInConfigNames>
+      <PlugInConfigNames>AllUnitsFormation</PlugInConfigNames>
+      <PlugInConfigNames>FileOption</PlugInConfigNames>
+      <PlugInConfigNames>ColorExcelCells</PlugInConfigNames>
+      <PlugInConfigNames>OpenExcelAfterTestRun</PlugInConfigNames>
+      <PlugInConfigNames>MaxVisibleArraySize</PlugInConfigNames>
+      <PlugInConfigNames>AutoScrollGrid</PlugInConfigNames>
+      <PlugInConfigNames>EnableVisibleArraySize</PlugInConfigNames>
+      <PlugInConfigNames>ShowTestsWithoutParameters</PlugInConfigNames>
+      <PlugInConfigNames>ShowCharValue</PlugInConfigNames>
+      <PlugInConfigNames>XmlFilePath</PlugInConfigNames>
+      <PlugInConfigNames>WriteXml</PlugInConfigNames>
+      <PlugInConfigNames>ShowLinkedTreeNameColumn</PlugInConfigNames>
+      <PlugInConfigNames>LinesToKeep</PlugInConfigNames>
+      <PlugInConfigNames>WriteCsv</PlugInConfigNames>
+    </TestResultsConfig>
+    <TestResultsConfig>
+      <PlugInName>QsprWebReportViewer</PlugInName>
+    </TestResultsConfig>
+    <TestResultsConfig>
+      <PlugInName>QNPTPlugIn</PlugInName>
+      <string>MultiRadioNoiseProfiler</string>
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <PlugInConfigNames>TestName</PlugInConfigNames>
+      <PlugInConfigNames>DataSetName</PlugInConfigNames>
+      <PlugInConfigNames>XAxisParamName</PlugInConfigNames>
+      <PlugInConfigNames>YAxisParamName</PlugInConfigNames>
+      <PlugInConfigNames>ZAxisParamName</PlugInConfigNames>
+      <PlugInConfigNames>SuiteFileFolderName</PlugInConfigNames>
+      <PlugInConfigNames>ChartTitle</PlugInConfigNames>
+      <PlugInConfigNames />
+      <PlugInConfigNames />
+      <PlugInConfigNames />
+      <PlugInConfigNames />
+    </TestResultsConfig>
+    <TestResultsConfig>
+      <PlugInName>XmlForDB</PlugInName>
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string />
+      <string>False</string>
+      <string>True</string>
+      <string>False</string>
+      <string />
+      <string>C:\Qualcomm\QSPR\TestLog\</string>
+      <string>C:\Program Files (x86)\Qualcomm\QDART\QSPRStyleSheets\QTMData.xsl</string>
+      <string>True</string>
+      <string>False</string>
+      <string />
+      <string>False</string>
+      <string>False</string>
+      <string />
+      <string>False</string>
+      <string>False</string>
+      <string />
+      <string />
+      <string>False</string>
+      <string>False</string>
+      <PlugInConfigNames>idHeader</PlugInConfigNames>
+      <PlugInConfigNames>processHeader </PlugInConfigNames>
+      <PlugInConfigNames>stationHeader</PlugInConfigNames>
+      <PlugInConfigNames>lineHeader</PlugInConfigNames>
+      <PlugInConfigNames>modelHeader</PlugInConfigNames>
+      <PlugInConfigNames>serialNumberHeader</PlugInConfigNames>
+      <PlugInConfigNames>testNameHeader</PlugInConfigNames>
+      <PlugInConfigNames>highSpecHeader</PlugInConfigNames>
+      <PlugInConfigNames>lowSpecHeader</PlugInConfigNames>
+      <PlugInConfigNames>resultHeader</PlugInConfigNames>
+      <PlugInConfigNames>testTimeHeader</PlugInConfigNames>
+      <PlugInConfigNames>testStatusHeader</PlugInConfigNames>
+      <PlugInConfigNames>testDateHeader</PlugInConfigNames>
+      <PlugInConfigNames>globalLine</PlugInConfigNames>
+      <PlugInConfigNames>globalProcess</PlugInConfigNames>
+      <PlugInConfigNames>writeCSV</PlugInConfigNames>
+      <PlugInConfigNames>writeXML</PlugInConfigNames>
+      <PlugInConfigNames>ConvertAtEnd</PlugInConfigNames>
+      <PlugInConfigNames>CSVFilePath</PlugInConfigNames>
+      <PlugInConfigNames>xmlFilePath</PlugInConfigNames>
+      <PlugInConfigNames>styleSheet</PlugInConfigNames>
+      <PlugInConfigNames>AppendComputerName</PlugInConfigNames>
+      <PlugInConfigNames>writeToCustomFormat</PlugInConfigNames>
+      <PlugInConfigNames>customFormatterFilePath</PlugInConfigNames>
+      <PlugInConfigNames>combineSnResults</PlugInConfigNames>
+      <PlugInConfigNames>writeXmlAfterTest</PlugInConfigNames>
+      <PlugInConfigNames>LogCopyPath</PlugInConfigNames>
+      <PlugInConfigNames>CopyLogs</PlugInConfigNames>
+      <PlugInConfigNames>SendEmail</PlugInConfigNames>
+      <PlugInConfigNames>EmailTo</PlugInConfigNames>
+      <PlugInConfigNames>TrackingEmailTo</PlugInConfigNames>
+      <PlugInConfigNames>EmailCurrentUser</PlugInConfigNames>
+      <PlugInConfigNames>logPartialResults</PlugInConfigNames>
+    </TestResultsConfig>
+  </thePlugInConfig>
+  <WConfig>
+    <SuppressSerialNumberDialog>true</SuppressSerialNumberDialog>
+    <CustomLinkAppName />
+    <CustomLinkAppArgs />
+    <DLLPaths />
+    <DebugWindowSaveLocation>C:\QTM\TestLog</DebugWindowSaveLocation>
+    <TestResultsSaveLocation>C:\QTM\TestLog</TestResultsSaveLocation>
+    <sFont>
+      <FontFamily>Microsoft Sans Serif</FontFamily>
+      <GraphicsUnit>Point</GraphicsUnit>
+      <Size>10</Size>
+      <Style>Regular</Style>
+    </sFont>
+    <SuiteParamGVs />
+  </WConfig>
+  <theRegistry>
+    <QTMThisPCTarget>
+      <Name>This PC</Name>
+      <TestContainers>
+        <Key>This PC./NMAK.dll</Key>
+        <Name>./NMAK.dll</Name>
+        <Tests>
+          <Name>NMAK.ADB.ADB_CheckConnection</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.ADB.ADB_SendCmd</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.ADB.Send_Cmd</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.APVersion</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.BATTERY</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.BTMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.GoogleKey</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.IMEI1</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.IMEI2</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.MEID</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.MEMORY</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.SDCARD</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.SIMCARD1</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.SIMCARD2</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.SIMHOLDER</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.SN</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.StationFlag</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.STORAGE</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.DataCheck.WLANMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.CheckRPMBstatus</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.ConnectToServer</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.Keybox_Merge</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.Keybox_Split</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.RESTORE</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GoogleKey.WriteKey</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GPIB.CloseDevice</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GPIB.OpenDevice</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GPIB.Query</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.GPIB.Write</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MMI.POWER_SUSPEND</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MMI.RESTORE</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MobilePC.FormatDPP</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MobilePC.FuseCheck</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MobilePC.SMBIOS</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MobilePC.WriteBTMac</Name>
+          <Parameters>
+            <ParameterCls>
+              <Name>MacAddress</Name>
+              <RealName>MacAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+          </Parameters>
+        </Tests>
+        <Tests>
+          <Name>NMAK.MobilePC.WriteWLANMac</Name>
+          <Parameters>
+            <ParameterCls>
+              <Name>StationAddres</Name>
+              <RealName>StationAddres</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>SoftAccessPointAddress</Name>
+              <RealName>SoftAccessPointAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>P2PClientAddress</Name>
+              <RealName>P2PClientAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+            <ParameterCls>
+              <Name>P2PGoAddress</Name>
+              <RealName>P2PGoAddress</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+            </ParameterCls>
+          </Parameters>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.CONNECT</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.DISCONNECT</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.EnterMMI</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.InitStationFlag</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ModeControl</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.NV_Check</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.NV_Read</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.NV_Write</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ReadBTMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ReadIMEI</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ReadMEID</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ReadSN</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.ReadWLANMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.SetNextBootMode</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteBTMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteIMEI</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteMEID</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteSN</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteStationFlag</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PhoneWrapper.WriteWLANMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.ChargingCurrent</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.Close</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.Init</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.PowerOff</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.PoweroffCurrent</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.PowerOn</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.PowerOnCurrent</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.PowerSupply.StandbyCurrent</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Time_Functions.Time_Wait</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.UI_Funtions.Input</Name>
+          <Parameters>
+            <ParameterCls>
+              <Name>Name</Name>
+              <RealName>Name</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <ArrayParameterRIDsAsString />
+            </ParameterCls>
+            <ParameterCls>
+              <Name>InputString</Name>
+              <RealName>InputString</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value />
+              <DataType>String</DataType>
+              <Type>Output</Type>
+              <EnableDataLoggingAsString>T</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <ArrayParameterRIDsAsString />
+            </ParameterCls>
+            <ParameterCls>
+              <Name>TimeOut</Name>
+              <RealName>TimeOut</RealName>
+              <NoOfElements>1</NoOfElements>
+              <Value>-1</Value>
+              <Unit>sec</Unit>
+              <DataType>UInt32</DataType>
+              <Type>Input</Type>
+              <EnableDataLoggingAsString>F</EnableDataLoggingAsString>
+              <EnableChartingAsString>F</EnableChartingAsString>
+              <UseRunTimeLimits>false</UseRunTimeLimits>
+              <Description>Timeout in sec</Description>
+              <ArrayParameterRIDsAsString />
+            </ParameterCls>
+          </Parameters>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.FinalizeReport</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateBTMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateIMEI1</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateIMEI2</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateMEID</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateSN1</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateSN2</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.GenerateWLANMac</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.InitializeReport</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.Recycle</Name>
+        </Tests>
+        <Tests>
+          <Name>NMAK.Utils.SetQMSLLibraryMode</Name>
+        </Tests>
+        <TargetType>ThisPC</TargetType>
+        <TargetName>This PC</TargetName>
+        <Expanded>false</Expanded>
+        <HideTests>false</HideTests>
+        <ContainerType>DotNetTest</ContainerType>
+      </TestContainers>
+      <Expanded>true</Expanded>
+      <Key>This PC</Key>
+    </QTMThisPCTarget>
+  </theRegistry>
+</SerializeComponents>
